@@ -1,3 +1,6 @@
+-- Exploration · Cortex : cohérence entre le compte et le libellé
+--      (NORMAL / VAGUE / INCOHERENT), prompt en français puis en anglais.
+
 SELECT
     ENTRY_ID,
 

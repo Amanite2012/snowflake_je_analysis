@@ -1,0 +1,11 @@
+# Identifiants Snowflake pour lancer Streamlit en local
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Système
+.DS_Store
+Thumbs.db

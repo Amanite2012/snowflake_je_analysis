@@ -1,3 +1,6 @@
+-- 06 · Loi de Benford sur le premier chiffre des montants :
+--      Z-score par chiffre et MAD global (seuils de Nigrini).
+
 WITH prep AS (
     SELECT
         REGEXP_SUBSTR(ABS(AMOUNT)::VARCHAR, '[1-9]')::INT AS first_digit
@@ -5,12 +8,12 @@ WITH prep AS (
     WHERE AMOUNT IS NOT NULL
       AND ABS(AMOUNT) >= 10                         -- [1] exclut les petits montants
 ),
- 
+
 digits AS (                                         -- [2] les 9 chiffres, même absents des données
     SELECT column1 AS d
     FROM VALUES (1), (2), (3), (4), (5), (6), (7), (8), (9)
 ),
- 
+
 counts AS (
     SELECT
         dg.d AS first_digit,
@@ -20,7 +23,7 @@ counts AS (
     LEFT JOIN prep p ON p.first_digit = dg.d
     GROUP BY dg.d
 ),
- 
+
 stats AS (                                          -- [3] tout en proportions (0 à 1)
     SELECT
         first_digit,
@@ -30,7 +33,7 @@ stats AS (                                          -- [3] tout en proportions (
         LOG(10, 1 + 1.0 / first_digit) AS p_exp
     FROM counts
 ),
- 
+
 tests AS (
     SELECT
         *,
@@ -41,7 +44,7 @@ tests AS (
         AVG(ABS(p_obs - p_exp)) OVER () AS mad
     FROM stats
 )
- 
+
 SELECT
     first_digit,
     nbr_occurrences,

@@ -1,3 +1,7 @@
+-- 03 · Chargement du grand livre : stage, table JOURNAL_ENTRIES, COPY INTO,
+--      puis contrôles d'exhaustivité et d'équilibre débit / crédit par pièce.
+--      Le CSV est déposé dans @ledger_stage (Snowsight ou PUT) avant le COPY INTO.
+
 USE ROLE SYSADMIN;
 USE WAREHOUSE AUDIT_WH;
 CREATE DATABASE IF NOT EXISTS AUDIT_DEMO;

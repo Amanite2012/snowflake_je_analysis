@@ -1,8 +1,11 @@
+-- 05 · Test « jours non ouvrés », au niveau de la pièce : jours fériés français,
+--      week-ends, saisies avant 7 h ou à partir de 21 h. Saisies manuelles uniquement.
+
 CREATE OR REPLACE TABLE JOURS_FERIES (
     DATE_FERIE DATE,
     LIBELLE    VARCHAR
 );
- 
+
 INSERT INTO JOURS_FERIES VALUES
     ('2025-01-01', 'Jour de l''An'),
     ('2025-04-21', 'Lundi de Pâques'),
@@ -59,7 +62,7 @@ LEFT JOIN JOURS_FERIES f
 WHERE f.DATE_FERIE IS NOT NULL                        -- jour férié
    OR DAYOFWEEKISO(p.ENTRY_TS) IN (6, 7)              -- samedi, dimanche
    OR HOUR(p.ENTRY_TS) < 7 OR HOUR(p.ENTRY_TS) >= 21; -- hors heures ouvrées
- 
+
 -- la pièce du 1er janvier doit ressortir
 SELECT * FROM V_TEST_JOURS WHERE PIECE_ID = 'AC-2025-000001';
 SELECT * FROM V_TEST_JOURS;
