@@ -1,3 +1,6 @@
+-- Exploration · Variante paramétrée des tests (table TEST_PARAMS, sévérité numérique,
+--      test « utilisateur inhabituel »). Non branchée sur l'application.
+
 USE ROLE SYSADMIN;
 USE WAREHOUSE AUDIT_WH;
 USE SCHEMA AUDIT_DEMO.LEDGER;

@@ -1,3 +1,6 @@
+-- 01 · Environnement : warehouse AUDIT_WH (X-Small, auto-suspend 60 s)
+--      et resource monitor RM_TRIAL (20 crédits par mois).
+
 -- Objets de travail : SYSADMIN, pas ACCOUNTADMIN
 USE ROLE SYSADMIN;
 CREATE WAREHOUSE IF NOT EXISTS AUDIT_WH

@@ -1,3 +1,6 @@
+-- 02 · Vérification de Cortex AI : modèle servi localement, routage inter-régions,
+--      sortie structurée (response_format).
+
 USE ROLE SYSADMIN;
 USE WAREHOUSE AUDIT_WH;
 
