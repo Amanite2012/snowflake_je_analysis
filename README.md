@@ -6,9 +6,8 @@
 
 Tests automatisés sur les écritures de journal (*journal entry testing*), tels que la norme
 **ISA 240** les demande face au risque de contournement des contrôles par la direction.
-Tout tourne dans Snowflake : le grand livre est chargé et contrôlé en SQL, chaque test est une
-vue, la loi de Benford est calculée en SQL, Cortex AI aide à lire les pièces signalées, et une
-application **Streamlit in Snowflake** permet à l'auditeur de trier les alertes et d'enregistrer sa revue.
+
+Le code se passe entièrement dans Snowflake à partir de données générées par IA -interface et testing compris
 
 ![Onglet Alertes : pièces classées par nombre de tests déclenchés](docs/screenshots/alertes.png)
 
